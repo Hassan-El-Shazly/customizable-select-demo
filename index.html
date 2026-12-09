@@ -8,9 +8,9 @@
   :root { --navy:#0d1626; --card:#162236; --cyan:#3fd0e0; --amber:#f5b544; --text:#f0f5fa; --muted:#a5b2c4; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--navy); color:var(--text); font-family:"Noto Sans Arabic",system-ui,sans-serif; padding:32px; }
-  h1 { font-size:26px; margin:0 0 6px; }
-  p.sub { color:var(--muted); margin:0 0 28px; font-size:15px; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:900px; }
+  h1 { font-size:26px; margin:0 0 6px; max-width:900px; margin-inline:auto; }
+  p.sub { color:var(--muted); margin:0 0 28px; font-size:15px; max-width:900px; margin-inline:auto; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:900px; margin-inline:auto; }
   .panel { background:var(--card); border-radius:18px; padding:20px; }
   .panel h2 { font-size:16px; margin:0 0 14px; color:var(--cyan); font-weight:600; }
   label { display:block; font-size:13px; color:var(--muted); margin-bottom:8px; }
