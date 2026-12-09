@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قايمة قديمة وقايمة جديدة</title>
+<style>
+  :root { --navy:#0d1626; --card:#162236; --cyan:#3fd0e0; --amber:#f5b544; --text:#f0f5fa; --muted:#a5b2c4; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--navy); color:var(--text); font-family:"Noto Sans Arabic",system-ui,sans-serif; padding:32px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  p.sub { color:var(--muted); margin:0 0 28px; font-size:15px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:900px; }
+  .panel { background:var(--card); border-radius:18px; padding:20px; }
+  .panel h2 { font-size:16px; margin:0 0 14px; color:var(--cyan); font-weight:600; }
+  label { display:block; font-size:13px; color:var(--muted); margin-bottom:8px; }
+
+  /* --- الطريقة القديمة: div وقايمة مخفية --- */
+  .fake { position:relative; }
+  .fake-btn { width:100%; text-align:right; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; border-radius:12px; border:1px solid #2a3a55;
+    background:#0f1a2b; color:var(--text); font:inherit; cursor:pointer; }
+  .fake-list { position:absolute; inset-inline:0; top:52px; background:#0f1a2b; border:1px solid #2a3a55;
+    border-radius:12px; padding:6px; display:none; z-index:5; }
+  .fake-list.open { display:block; }
+  .fake-list button { width:100%; text-align:right; padding:10px; border:0; background:transparent; color:var(--text);
+    font:inherit; border-radius:8px; cursor:pointer; }
+  .fake-list button:hover { background:#1d2b42; }
+
+  /* --- الطريقة الجديدة: select حقيقي بالـ CSS --- */
+  select.new {
+    appearance: base-select;
+    width:100%; padding:12px 14px; border-radius:12px; border:1px solid #2a3a55;
+    background:#0f1a2b; color:var(--text); font:inherit; cursor:pointer;
+  }
+  select.new::picker(select) {
+    appearance: base-select;
+    border:1px solid #2a3a55; border-radius:12px; background:#0f1a2b; padding:6px; margin-top:6px;
+  }
+  select.new option { padding:10px; border-radius:8px; }
+  select.new option:hover { background:#1d2b42; }
+  select.new option::checkmark { color:var(--amber); }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-inline-end:8px; vertical-align:middle; }
+  .d1 { background:#3fd0e0; } .d2 { background:#f5b544; } .d3 { background:#5be08b; } .d4 { background:#e0675b; }
+  select.new option { display:flex; align-items:center; gap:6px; }
+  .tag { display:inline-block; margin-top:14px; font-size:12px; color:var(--amber); }
+</style>
+</head>
+<body>
+  <h1>قايمة منسدلة: قبل وبعد</h1>
+  <p class="sub">نفس الشكل، واحد بـ div وقايمة مخفية، والتاني عنصر select حقيقي.</p>
+  <div class="grid">
+    <div class="panel">
+      <h2>الطريقة القديمة (div + JS)</h2>
+      <label>حالة الطلب</label>
+      <div class="fake">
+        <button class="fake-btn" id="fakeBtn" aria-haspopup="listbox" aria-expanded="false"><span id="fakeLabel">قيد التنفيذ</span><span aria-hidden="true">▾</span></button>
+        <div class="fake-list" id="fakeList" role="listbox">
+          <button role="option">قيد التنفيذ</button>
+          <button role="option">تم الشحن</button>
+          <button role="option">تم التسليم</button>
+          <button role="option">ملغي</button>
+        </div>
+      </div>
+      <span class="tag">محتاج جافاسكريبت + إدارة فوكس + إسكيب</span>
+    </div>
+    <div class="panel">
+      <h2>الطريقة الجديدة (select + CSS)</h2>
+      <label>حالة الطلب</label>
+      <select class="new" id="realSelect">
+        <button><selectedcontent></selectedcontent></button>
+        <option value="1"><span class="dot d1"></span>قيد التنفيذ</option>
+        <option value="2"><span class="dot d2"></span>تم الشحن</option>
+        <option value="3"><span class="dot d3"></span>تم التسليم</option>
+        <option value="4"><span class="dot d4"></span>ملغي</option>
+      </select>
+      <span class="tag">صفر جافاسكريبت، والكيبورد شغال</span>
+    </div>
+  </div>
+  <script>
+    const btn = document.getElementById('fakeBtn');
+    const list = document.getElementById('fakeList');
+    btn.addEventListener('click', () => {
+      const open = list.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    list.addEventListener('click', (e) => {
+      if (e.target.tagName !== 'BUTTON') return;
+      document.getElementById('fakeLabel').textContent = e.target.textContent;
+      list.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  </script>
+</body>
+</html>
